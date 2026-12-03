@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+nodered/data/
+nodered/flows_cred.json
+*.log
+*.pem
+*.key

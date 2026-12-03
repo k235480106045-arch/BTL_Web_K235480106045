@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý kết quả học tập</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <p>TRƯỜNG ĐẠI HỌC KỸ THUẬT CÔNG NGHIỆP</p>
+    <h1>HỆ THỐNG QUẢN LÝ KẾT QUẢ HỌC TẬP</h1>
+    <p>Bài tập lớn - Lập trình Web</p>
+</header>
+
+<nav>
+    <a href="#tongquan">Tổng quan</a>
+    <a href="#tinhdiem">Tính điểm</a>
+    <a href="#hocky">Quản lý học kỳ</a>
+    <a href="#quydoi">Bảng quy đổi</a>
+</nav>
+
+<main>
+
+    <!-- THONG TIN SINH VIEN -->
+
+    <section class="thongtin">
+        <h2>Thông tin sinh viên thực hiện</h2>
+        <p>Họ và tên: <strong>Chu Đặng Trung Long</strong></p>
+        <p>Mã sinh viên: <strong>K235480106045</strong></p>
+        <p>Lớp: <strong>K59KTP.K01</strong></p>
+        <p>Học phần: <strong>Lập trình Web</strong></p>
+    </section>
+
+    <!-- PHAN HE 1: TONG QUAN -->
+
+    <section id="tongquan">
+        <h2>1. Tổng quan kết quả học tập</h2>
+
+        <div class="thongke">
+            <div class="the">
+                <p>GPA tích lũy hệ 4</p>
+                <strong id="gpa_tichluy">--</strong>
+            </div>
+
+            <div class="the">
+                <p>Điểm tích lũy hệ 10</p>
+                <strong id="diem_tichluy">--</strong>
+            </div>
+
+            <div class="the">
+                <p>Xếp loại học lực</p>
+                <strong id="xeploai">--</strong>
+            </div>
+
+            <div class="the">
+                <p>Tín chỉ đã đăng ký</p>
+                <strong id="tinchi_dangky">0</strong>
+            </div>
+
+            <div class="the">
+                <p>Tín chỉ tích lũy</p>
+                <strong id="tinchi_dat">0</strong>
+            </div>
+
+            <div class="the">
+                <p>Tín chỉ chưa đạt</p>
+                <strong id="tinchi_chuadat">0</strong>
+            </div>
+        </div>
+
+        <h3>Tiến độ hoàn thành chương trình đào tạo</h3>
+
+        <form id="form_muctieu">
+            <label for="tinchi_yeucau">
+                Tổng số tín chỉ yêu cầu để tốt nghiệp
+            </label>
+
+            <input type="number" id="tinchi_yeucau"
+                   min="1" step="1"
+                   placeholder="Nhập số tín chỉ yêu cầu" required>
+
+            <button type="submit">Lưu mục tiêu</button>
+        </form>
+
+        <p>Số tín chỉ còn thiếu:
+            <strong id="tinchi_conthieu">--</strong>
+        </p>
+
+        <progress id="tiendo" value="0" max="100"></progress>
+
+        <p id="phantram_tiendo">0%</p>
+
+        <p class="ghichu">
+            Tiến độ tín chỉ không thay thế các điều kiện
+            xét công nhận tốt nghiệp khác.
+        </p>
+
+        <h3>Thống kê GPA theo học kỳ</h3>
+
+        <div id="bieudo_gpa"></div>
+    </section>
+
+    <!-- PHAN HE 2: TINH DIEM HOC PHAN -->
+
+    <section id="tinhdiem">
+        <h2>2. Tính và quy đổi điểm học phần</h2>
+
+        <form id="form_diem">
+
+            <div class="luoihai">
+                <div>
+                    <label for="diem_tp">Điểm thành phần</label>
+                    <input type="number" id="diem_tp"
+                           min="0" max="10" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="phantram_tp">Tỷ trọng (%)</label>
+                    <input type="number" id="phantram_tp"
+                           min="0" max="100" step="0.1" required>
+                </div>
+
+                <div>
+                    <label for="diem_thi">Điểm thi</label>
+                    <input type="number" id="diem_thi"
+                           min="0" max="10" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="phantram_thi">Tỷ trọng (%)</label>
+                    <input type="number" id="phantram_thi"
+                           min="0" max="100" step="0.1" required>
+                </div>
+            </div>
+
+            <p class="ghichu">
+                Tổng tỷ trọng phải bằng 100%.
+            </p>
+
+            <div class="nhomnut">
+                <button type="submit">Tính và quy đổi điểm</button>
+                <button type="reset" class="nutphu">Nhập lại</button>
+            </div>
+
+        </form>
+
+        <div class="thongke ketqua" aria-live="polite">
+            <div class="the">
+                <p>Điểm hệ 10</p>
+                <strong id="he10">--</strong>
+            </div>
+
+            <div class="the">
+                <p>Điểm chữ</p>
+                <strong id="diem_chu">--</strong>
+            </div>
+
+            <div class="the">
+                <p>Điểm hệ 4</p>
+                <strong id="he4">--</strong>
+            </div>
+        </div>
+
+        <p id="thongbao_diem" role="status"></p>
+    </section>
+
+    <!-- PHAN HE 3: QUAN LY HOC KY -->
+
+    <section id="hocky">
+        <h2>3. Quản lý kết quả theo học kỳ</h2>
+
+        <h3>3.1. Thêm học kỳ</h3>
+
+        <form id="form_hocky">
+            <label for="ten_hocky">Tên học kỳ</label>
+
+            <input type="text" id="ten_hocky"
+                   placeholder="Ví dụ: Học kỳ 1 - 2026/2027"
+                   required>
+
+            <button type="submit">Thêm học kỳ</button>
+        </form>
+
+        <label for="chon_hocky">Chọn học kỳ cần quản lý</label>
+
+        <select id="chon_hocky">
+            <option value="">-- Chọn học kỳ --</option>
+        </select>
+
+        <button type="button" id="xoa_hocky" class="nutxoa">
+            Xóa học kỳ
+        </button>
+
+        <h3>3.2. Nhập thông tin môn học</h3>
+
+        <form id="form_monhoc">
+
+            <div class="luoihai">
+                <div>
+                    <label for="ma_mon">Mã học phần</label>
+                    <input type="text" id="ma_mon"
+                           placeholder="Nhập mã học phần" required>
+                </div>
+
+                <div>
+                    <label for="ten_mon">Tên môn học</label>
+                    <input type="text" id="ten_mon"
+                           placeholder="Nhập tên môn học" required>
+                </div>
+
+                <div>
+                    <label for="sotinchi">Số tín chỉ</label>
+                    <input type="number" id="sotinchi"
+                           min="1" step="1" required>
+                </div>
+
+                <div>
+                    <label for="diem_mon">Điểm tổng kết hệ 10</label>
+                    <input type="number" id="diem_mon"
+                           min="0" max="10" step="0.1" required>
+                </div>
+            </div>
+
+            <div class="nhomnut">
+                <button type="button" id="lay_ketqua" class="nutphu">
+                    Lấy điểm vừa tính
+                </button>
+
+                <button type="submit" id="luu_mon">
+                    Thêm môn học
+                </button>
+
+                <button type="reset" class="nutphu">
+                    Nhập lại
+                </button>
+            </div>
+
+        </form>
+
+        <p id="thongbao_mon" role="status"></p>
+
+        <h3>3.3. Danh sách môn học trong kỳ</h3>
+
+        <div class="bang_chua">
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã HP</th>
+                        <th>Tên môn học</th>
+                        <th>Số TC</th>
+                        <th>Hệ 10</th>
+                        <th>Điểm chữ</th>
+                        <th>Hệ 4</th>
+                        <th>Kết quả</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody id="danhsach_mon">
+                    <tr>
+                        <td colspan="9">Chưa có dữ liệu môn học</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>3.4. Tổng kết học kỳ</h3>
+
+        <div class="thongke">
+
+            <div class="the">
+                <p>GPA học kỳ hệ 4</p>
+                <strong id="gpa_hocky">--</strong>
+            </div>
+
+            <div class="the">
+                <p>Điểm học kỳ hệ 10</p>
+                <strong id="diem_hocky">--</strong>
+            </div>
+
+            <div class="the">
+                <p>Tổng tín chỉ đăng ký</p>
+                <strong id="tc_hocky">0</strong>
+            </div>
+
+            <div class="the">
+                <p>Tín chỉ đạt</p>
+                <strong id="tc_dat_hocky">0</strong>
+            </div>
+
+            <div class="the">
+                <p>Tín chỉ chưa đạt</p>
+                <strong id="tc_chuadat_hocky">0</strong>
+            </div>
+
+            <div class="the">
+                <p>Xếp loại học kỳ</p>
+                <strong id="xeploai_hocky">--</strong>
+            </div>
+
+        </div>
+
+        <h3>3.5. Tổng hợp các học kỳ</h3>
+
+        <div class="bang_chua">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Học kỳ</th>
+                        <th>Tín chỉ đăng ký</th>
+                        <th>Tín chỉ đạt</th>
+                        <th>Điểm hệ 10</th>
+                        <th>GPA hệ 4</th>
+                        <th>Xếp loại</th>
+                    </tr>
+                </thead>
+
+                <tbody id="danhsach_hocky">
+                    <tr>
+                        <td colspan="6">Chưa có dữ liệu</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PHAN HE 4: BANG QUY DOI -->
+
+    <section id="quydoi">
+
+        <h2>4. Bảng quy đổi điểm và xếp loại</h2>
+
+        <div class="luoihai">
+
+            <div>
+                <h3>4.1. Bảng quy đổi điểm</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Điểm hệ 10</th>
+                            <th>Điểm chữ</th>
+                            <th>Điểm hệ 4</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr><td>9,0 - 10</td><td>A+</td><td>4,0</td></tr>
+                        <tr><td>8,5 - 8,9</td><td>A</td><td>4,0</td></tr>
+                        <tr><td>8,0 - 8,4</td><td>B+</td><td>3,5</td></tr>
+                        <tr><td>7,0 - 7,9</td><td>B</td><td>3,0</td></tr>
+                        <tr><td>6,5 - 6,9</td><td>C+</td><td>2,5</td></tr>
+                        <tr><td>5,5 - 6,4</td><td>C</td><td>2,0</td></tr>
+                        <tr><td>5,0 - 5,4</td><td>D+</td><td>1,5</td></tr>
+                        <tr><td>4,0 - 4,9</td><td>D</td><td>1,0</td></tr>
+                        <tr><td>Dưới 4,0</td><td>F</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div>
+                <h3>4.2. Xếp loại học lực theo GPA</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>GPA hệ 4</th>
+                            <th>Xếp loại</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr><td>3,60 - 4,00</td><td>Xuất sắc</td></tr>
+                        <tr><td>3,20 - 3,59</td><td>Giỏi</td></tr>
+                        <tr><td>2,50 - 3,19</td><td>Khá</td></tr>
+                        <tr><td>2,00 - 2,49</td><td>Trung bình</td></tr>
+                        <tr><td>Dưới 2,00</td><td>Yếu</td></tr>
+                    </tbody>
+                </table>
+
+                <p class="ghichu">
+                    Xếp loại theo bảng quy đổi của bài toán.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>BÀI TẬP LỚN - LẬP TRÌNH WEB</p>
+    <p>Chu Đặng Trung Long - K235480106045</p>
+    <p>Trường Đại học Kỹ thuật Công nghiệp - 2026</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,442 @@
+/* CAU HINH CHUNG */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #24364b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* PHAN DAU TRANG */
+
+header {
+    background: linear-gradient(135deg, #092b4d, #20578c);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin: 12px 0;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    margin: 5px 0;
+}
+
+/* THANH DIEU HUONG */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: #092b4d;
+    box-shadow: 0 3px 8px #00000020;
+}
+
+nav a {
+    padding: 16px 25px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #20578c;
+}
+
+/* NOI DUNG CHINH */
+
+main {
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+h2 {
+    color: #123b65;
+    font-size: 23px;
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #dce6f0;
+}
+
+h3 {
+    color: #245889;
+    font-size: 18px;
+    margin-top: 28px;
+}
+
+.thongtin {
+    border-left: 5px solid #123b65;
+}
+
+.thongtin p {
+    margin: 6px 0;
+}
+
+/* THE THONG KE */
+
+.thongke {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.the {
+    padding: 20px;
+    background: #eef4fa;
+    border: 1px solid #dce6f0;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.the p {
+    margin: 0 0 10px;
+    color: #53677c;
+    font-size: 14px;
+}
+
+.the strong {
+    display: block;
+    color: #123b65;
+    font-size: 30px;
+}
+
+/* BIEU MAU NHAP LIEU */
+
+form {
+    margin-bottom: 20px;
+}
+
+.luoihai {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    display: block;
+    margin: 10px 0 7px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    font-size: 15px;
+    color: #24364b;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #7aa6d4;
+    border-color: #245889;
+}
+
+/* CAC NUT CHUC NANG */
+
+button {
+    border: none;
+    border-radius: 6px;
+    background: #123b65;
+    color: white;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #20578c;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.nhomnut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.nutphu {
+    background: #64748b;
+}
+
+.nutphu:hover {
+    background: #475569;
+}
+
+.nutxoa {
+    background: #b91c1c;
+}
+
+.nutxoa:hover {
+    background: #991b1b;
+}
+
+.nutsua {
+    background: #d97706;
+}
+
+.nutsua:hover {
+    background: #b45309;
+}
+
+/* TIEN DO TICH LUY TIN CHI */
+
+progress {
+    width: 100%;
+    height: 22px;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e2e8f0;
+    accent-color: #15803d;
+}
+
+progress::-webkit-progress-bar {
+    background: #e2e8f0;
+    border-radius: 12px;
+}
+
+progress::-webkit-progress-value {
+    background: #15803d;
+    border-radius: 12px;
+}
+
+progress::-moz-progress-bar {
+    background: #15803d;
+}
+
+#phantram_tiendo {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #15803d;
+}
+
+#form_muctieu,
+#form_hocky {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+/* KET QUA TINH DIEM */
+
+.ketqua .the {
+    background: #e5eff9;
+    border: 1px solid #c9ddef;
+}
+
+.ketqua strong {
+    font-size: 36px;
+}
+
+#thongbao_diem,
+#thongbao_mon {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.ghichu {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* BANG DU LIEU */
+
+.bang_chua {
+    width: 100%;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: center;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    border: 1px solid #dce4ed;
+}
+
+th {
+    background: #123b65;
+    color: white;
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+    background: #f4f7fa;
+}
+
+tbody tr:hover {
+    background: #e8f0f9;
+}
+
+.bang_chua table {
+    min-width: 750px;
+}
+
+td button {
+    padding: 7px 12px;
+    margin: 3px;
+    font-size: 12px;
+}
+
+.dat {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.chuadat {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+/* BIEU DO GPA */
+
+#bieudo_gpa {
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.dong_bieudo {
+    display: grid;
+    grid-template-columns: 150px 1fr 60px;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.thanh_bieudo {
+    background: #e2e8f0;
+    height: 24px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.cot_gpa {
+    height: 100%;
+    background: #245889;
+    border-radius: 5px;
+}
+
+/* CHAN TRANG */
+
+footer {
+    background: #092b4d;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 35px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* HIEN THI TREN DIEN THOAI */
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    header {
+        padding: 25px 15px;
+    }
+
+    nav a {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    main {
+        padding: 0 10px;
+        margin-top: 15px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .thongke {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .luoihai {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .the {
+        padding: 15px 8px;
+    }
+
+    .the strong {
+        font-size: 25px;
+    }
+
+    .ketqua {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .dong_bieudo {
+        grid-template-columns: 85px 1fr 40px;
+        font-size: 12px;
+    }
+
+    .nhomnut button {
+        flex: 1;
+    }
+}

@@ -1,0 +1,166 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "3cc11d24.ff01a2",
+        "type": "comment",
+        "z": "f6f2187d.f17ca8",
+        "name": "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
+        "info": "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
+        "x": 350,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "397f44814373c49b",
+        "type": "http in",
+        "z": "f6f2187d.f17ca8",
+        "name": "API Quan ly ket qua hoc tap",
+        "url": "/api/diem",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 380,
+        "y": 340,
+        "wires": [
+            [
+                "8ea12ac50462e453"
+            ]
+        ]
+    },
+    {
+        "id": "2b1e8421dd6213e8",
+        "type": "http response",
+        "z": "f6f2187d.f17ca8",
+        "name": "Tra ket qua JSON",
+        "statusCode": "",
+        "headers": {},
+        "x": 1050,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "8ea12ac50462e453",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Tinh va quy doi diem",
+        "func": "// 1. NHAN DU LIEU DAU VAO\n\nconst data = msg.payload || {};\n\nconst fields = [\n    \"diem_tp\",\n    \"diem_thi\",\n    \"phantram_tp\",\n    \"phantram_thi\"\n];\n\nfunction bao_loi(text) {\n    msg.statusCode = 400;\n    msg.payload = {\n        ok: 0,\n        msg: text\n    };\n    return msg;\n}\n\n// 2. KIEM TRA DU LIEU\n\nif (fields.some(key =>\n    typeof data[key] !== \"number\" ||\n    !Number.isFinite(data[key])\n)) {\n    return bao_loi(\"Du lieu dau vao khong hop le!\");\n}\n\nconst diem_tp = data.diem_tp;\nconst diem_thi = data.diem_thi;\nconst phantram_tp = data.phantram_tp;\nconst phantram_thi = data.phantram_thi;\n\nif (diem_tp < 0 || diem_tp > 10 ||\n    diem_thi < 0 || diem_thi > 10) {\n    return bao_loi(\"Diem phai nam trong khoang 0 den 10!\");\n}\n\nif (phantram_tp < 0 || phantram_tp > 100 ||\n    phantram_thi < 0 || phantram_thi > 100 ||\n    Math.abs(phantram_tp + phantram_thi - 100) > 0.000001) {\n    return bao_loi(\"Tong ty trong phai bang 100%!\");\n}\n\n// 3. TINH DIEM HE 10\n\nlet he10 = (\n    diem_tp * phantram_tp +\n    diem_thi * phantram_thi\n) / 100;\n\nhe10 = Math.round((he10 + Number.EPSILON) * 10) / 10;\n\n// 4. QUY DOI DIEM\n\nlet diem_chu;\nlet he4;\n\nif (he10 >= 9.0) {\n    diem_chu = \"A+\";\n    he4 = 4.0;\n} else if (he10 >= 8.5) {\n    diem_chu = \"A\";\n    he4 = 4.0;\n} else if (he10 >= 8.0) {\n    diem_chu = \"B+\";\n    he4 = 3.5;\n} else if (he10 >= 7.0) {\n    diem_chu = \"B\";\n    he4 = 3.0;\n} else if (he10 >= 6.5) {\n    diem_chu = \"C+\";\n    he4 = 2.5;\n} else if (he10 >= 5.5) {\n    diem_chu = \"C\";\n    he4 = 2.0;\n} else if (he10 >= 5.0) {\n    diem_chu = \"D+\";\n    he4 = 1.5;\n} else if (he10 >= 4.0) {\n    diem_chu = \"D\";\n    he4 = 1.0;\n} else {\n    diem_chu = \"F\";\n    he4 = 0;\n}\n\n// 5. TRA KET QUA JSON\n\nmsg.statusCode = 200;\n\nmsg.payload = {\n    ok: 1,\n    msg: \"Tinh diem thanh cong!\",\n    data: {\n        he10: he10,\n        diem_chu: diem_chu,\n        he4: he4,\n        dat: he10 >= 4.0\n    }\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 340,
+        "wires": [
+            [
+                "2b1e8421dd6213e8"
+            ]
+        ]
+    },
+    {
+        "id": "4956f1cfcc40856e",
+        "type": "http in",
+        "z": "f6f2187d.f17ca8",
+        "name": "API Tinh GPA",
+        "url": "/api/gpa",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 390,
+        "y": 460,
+        "wires": [
+            [
+                "c932b7d28e104f65"
+            ]
+        ]
+    },
+    {
+        "id": "1a2a20a39bda2ce1",
+        "type": "http response",
+        "z": "f6f2187d.f17ca8",
+        "name": "Tra ket qua GPA JSON",
+        "statusCode": "",
+        "headers": {},
+        "x": 1120,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "c932b7d28e104f65",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Tinh GPA hoc ky va tich luy",
+        "func": "const data = msg.payload || {};\nfunction fail(s) {\n    msg.statusCode = 400;\n    msg.payload = {ok: 0, msg: s};\n    return msg;\n}\nfunction round(x, n) {\n    const k = Math.pow(10, n);\n    return Math.round((x + 1e-10) * k) / k;\n}\nconst bang = [[9,\"A+\",4],[8.5,\"A\",4],[8,\"B+\",3.5],[7,\"B\",3],[6.5,\"C+\",2.5],[5.5,\"C\",2],[5,\"D+\",1.5],[4,\"D\",1],[0,\"F\",0]];\nfunction tongket(ds) {\n    let tc = 0, dat = 0, s4 = 0, s10 = 0;\n    for (const m of ds) {\n        tc += m.tinchi;\n        if (m.dat) dat += m.tinchi;\n        s4 += m.he4 * m.tinchi;\n        s10 += m.he10 * m.tinchi;\n    }\n    const gpa = tc ? round(s4 / tc, 2) : null;\n    const he10 = tc ? round(s10 / tc, 2) : null;\n    const loai = gpa === null ? null : gpa >= 3.6 ? \"Xuất sắc\" : gpa >= 3.2 ? \"Giỏi\" : gpa >= 2.5 ? \"Khá\" : gpa >= 2 ? \"Trung bình\" : \"Yếu\";\n    return {tinchi:tc, dat:dat, chuadat:tc-dat, gpa:gpa, he10:he10, xeploai:loai};\n}\nif (!Array.isArray(data.hocky)) return fail(\"Danh sach hoc ky khong hop le!\");\nconst hocky = [], tatca = [], ma = new Set();\nfor (const hk of data.hocky) {\n    if (!hk || !Array.isArray(hk.monhoc)) return fail(\"Hoc ky khong hop le!\");\n    const ds = [];\n    for (const m of hk.monhoc) {\n        if (!m || typeof m.ma !== \"string\" || !m.ma.trim() || !Number.isInteger(m.tinchi) || m.tinchi <= 0 || !Number.isFinite(m.diem) || m.diem < 0 || m.diem > 10) return fail(\"Du lieu mon hoc khong hop le!\");\n        const key = m.ma.trim().toUpperCase();\n        if (ma.has(key)) return fail(\"Trung ma hoc phan!\");\n        ma.add(key);\n        const d = round(m.diem, 1);\n        const q = bang.find(function(r) { return d >= r[0]; });\n        const kq = Object.assign({}, m, {he10:d, diem_chu:q[1], he4:q[2], dat:d>=4});\n        ds.push(kq);\n        tatca.push(kq);\n    }\n    hocky.push(Object.assign({}, tongket(ds), {id:hk.id, ten:hk.ten, monhoc:ds}));\n}\nmsg.statusCode = 200;\nmsg.payload = {ok:1,msg:\"Tinh GPA thanh cong!\",data:{hocky:hocky,tong:tongket(tatca)}};\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 460,
+        "wires": [
+            [
+                "1a2a20a39bda2ce1"
+            ]
+        ]
+    },
+    {
+        "id": "58c3cdff83ad1553",
+        "type": "http in",
+        "z": "f6f2187d.f17ca8",
+        "name": "API Thong ke tin chi",
+        "url": "/api/thongke",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 430,
+        "y": 560,
+        "wires": [
+            [
+                "b7a13f5096c4e821"
+            ]
+        ]
+    },
+    {
+        "id": "7b2342482afc22b4",
+        "type": "http response",
+        "z": "f6f2187d.f17ca8",
+        "name": "Tra ket qua thong ke",
+        "statusCode": "",
+        "headers": {},
+        "x": 1100,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "b7a13f5096c4e821",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Thong ke tin chi va tien do",
+        "func": "const data = msg.payload || {};\nfunction loi(text) {\n    msg.statusCode = 400;\n    msg.payload = {ok: 0, msg: text};\n    return msg;\n}\nif (!Array.isArray(data.hocky)) {\n    return loi(\"Danh sach hoc ky khong hop le!\");\n}\nconst muctieu = data.muctieu == null ? 0 : data.muctieu;\nif (!Number.isSafeInteger(muctieu) || muctieu < 0) {\n    return loi(\"Muc tieu tin chi khong hop le!\");\n}\nlet tinchi = 0;\nlet dat = 0;\nconst ma = new Set();\nfor (const hk of data.hocky) {\n    if (!hk || !Array.isArray(hk.monhoc)) {\n        return loi(\"Hoc ky khong hop le!\");\n    }\n    for (const m of hk.monhoc) {\n        if (!m || typeof m.ma !== \"string\" || !m.ma.trim() ||\n            !Number.isSafeInteger(m.tinchi) || m.tinchi <= 0 ||\n            !Number.isFinite(m.diem) || m.diem < 0 || m.diem > 10) {\n            return loi(\"Du lieu mon hoc khong hop le!\");\n        }\n        const key = m.ma.trim().toUpperCase();\n        if (ma.has(key)) return loi(\"Trung ma hoc phan!\");\n        ma.add(key);\n        const he10 = Math.round((m.diem + 1e-10) * 10) / 10;\n        tinchi += m.tinchi;\n        if (!Number.isSafeInteger(tinchi)) return loi(\"Tong tin chi qua lon!\");\n        if (he10 >= 4) dat += m.tinchi;\n    }\n}\nconst conthieu = muctieu > 0 ? Math.max(0, muctieu - dat) : null;\nconst tiendo = muctieu > 0 ? Math.round(Math.min(100, dat / muctieu * 100) * 10) / 10 : null;\nmsg.statusCode = 200;\nmsg.payload = {\n    ok: 1,\n    msg: \"Thong ke tin chi thanh cong!\",\n    data: {\n        tinchi: tinchi,\n        dat: dat,\n        chuadat: tinchi - dat,\n        muctieu: muctieu,\n        conthieu: conthieu,\n        tiendo: tiendo\n    }\n};\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 560,
+        "wires": [
+            [
+                "7b2342482afc22b4"
+            ]
+        ]
+    }
+]
